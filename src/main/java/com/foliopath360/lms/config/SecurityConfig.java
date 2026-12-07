@@ -68,6 +68,22 @@ public class SecurityConfig {
                                 "/api/auth/logout"
                         ).permitAll()
 
+                        // Chatbot: public course/guest messaging and authenticated student endpoints
+                        .requestMatchers(
+                                org.springframework.http.HttpMethod.POST,
+                                "/api/chatbot/messages"
+                        ).permitAll()
+                        .requestMatchers(
+                                org.springframework.http.HttpMethod.GET,
+                                "/api/chatbot/conversations",
+                                "/api/chatbot/conversations/*",
+                                "/api/chatbot/courses",
+                                "/api/chatbot/courses/*",
+                                "/api/chatbot/courses/categories",
+                                "/api/chatbot/enrollment-assistance"
+                        ).permitAll()
+                        .requestMatchers("/api/chatbot/student/**", "/api/chatbot/support-tickets", "/api/chatbot/invoices/**")
+                        .hasRole("STUDENT")
                         // Contact Us: submissions are public, viewing is staff/admin only
                         .requestMatchers(
                                 org.springframework.http.HttpMethod.POST,
@@ -275,3 +291,4 @@ public class SecurityConfig {
         return http.build();
     }
 }
+
